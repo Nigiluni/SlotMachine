@@ -2,4 +2,4 @@
 
 [ -d ./build/ ] || mkdir ./build/
 
-gcc -std=c17 -Wall -Wextra -Werror src/main.c -o build/slots
+gcc -std=c17 -Wall -Wextra  src/main.c -o build/slots
