@@ -1,6 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <stdbool.h>
+
+#define STARTING_PANCAKES 100
+#define SPIN_PRICE 10
 
 #define MACHINE_ITER(var) for (int var = 0; var < 3; var++)
 #define NEXT_FRUIT(fruit) ((fruit) + 1) % FRUIT__END
@@ -17,6 +21,10 @@ enum fruit_type {
 struct machine { 
     enum fruit_type first_row[3];
     unsigned int spin_count;
+};
+
+struct user {
+    int pancakes;
 };
 
 void shuffle_machine(struct machine *machine) {
@@ -42,7 +50,18 @@ void debug_machine(struct machine *machine) {
     printf("%d %d %d\n", a, b, c);
 }
 
+bool buy_slot(struct machine *machine, struct user *user) { 
+    if (user->pancakes < SPIN_PRICE) {
+        return false;
+    }
+    user->pancakes -= SPIN_PRICE;
+    machine->spin_count++;
+    return true;
+}
+
 int main() {
+    struct user user = {.pancakes = STARTING_PANCAKES};
+
     srand((unsigned int)time(NULL));
     struct machine machine = {0};
     shuffle_machine(&machine);
