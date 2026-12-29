@@ -61,6 +61,10 @@ bool buy_slot(struct machine *machine, struct user *user) {
     return true;
 }
 
+enum fruit_type cell(struct machine *machine, int row, int col) {
+    return (machine->first_row[col] + row) % FRUIT__END;
+}
+
 void Win_game (struct machine *machine) {
     enum fruit_type left = cell(machine, 0, 0);
     enum fruit_type middle = cell(machine, 0, 1);
@@ -105,24 +109,23 @@ void Win_game (struct machine *machine) {
 
 int main() {
     char x;
-    char N;
-    char Y;
     struct user user = {.pancakes = STARTING_PANCAKES};
-
-
-    Win_game(&machine);
     srand((unsigned int)time(NULL));
     struct machine machine = {0};
     shuffle_machine(&machine);
     debug_machine(&machine);
 
     printf("Do you wanna play a game, Y/N");
-    scanf("%c", x);
+    scanf("%c", &x);
         if (x == 'N'){
             return 1;
         }
-        if (x == 'Y'){
-           SPIN_PRICE, user.pancakes;
+        if (x == 'Y' && buy_slot(&machine, &user)){
+            
+            shuffle_machine(&machine);
+            debug_machine(&machine);
+            Win_game(&machine);
+            printf("pancakes left: %d/n", user.pancakes);
            
 
         }
